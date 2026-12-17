@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+
+    --primary: 0 0% 8%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 8%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 17 97% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 17 97% 52%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --lime: 17 97% 52%;
+    --lime-light: 17 97% 60%;
+    --lime-dark: 17 97% 45%;
+    --gray-50: 0 0% 98%;
+    --gray-100: 0 0% 96%;
+    --gray-200: 0 0% 90%;
+    --gray-300: 0 0% 80%;
+    --gray-400: 0 0% 60%;
+    --gray-500: 0 0% 45%;
+    --gray-600: 0 0% 32%;
+    --gray-700: 0 0% 20%;
+    --gray-800: 0 0% 12%;
+    --gray-900: 0 0% 8%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 17 97% 52%;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 8%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 17 97% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 17 97% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Outfit', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+}
+
+/* Smooth scroll offset for fixed header */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Landing-only VulnVerse identity; preserve the template typography and dimensions. */
+.vulnverse-theme {
+  --background: 0 0% 4%; --foreground: 0 0% 96%;
+  --card: 0 0% 7%; --card-foreground: 0 0% 96%;
+  --popover: 0 0% 9%; --popover-foreground: 0 0% 96%;
+  --primary: 0 0% 96%; --primary-foreground: 0 0% 4%;
+  --secondary: 0 0% 13%; --secondary-foreground: 0 0% 96%;
+  --muted: 0 0% 13%; --muted-foreground: 0 0% 65%;
+  --accent: 8 99% 54%; --accent-foreground: 0 0% 100%;
+  --border: 0 0% 17%; --input: 0 0% 18%; --ring: 8 99% 54%;
+  --success: 151 54% 65%; --warning: 39 87% 69%;
+  --preview-shadow: 0 24px 80px hsl(0 0% 0% / .35);
+  color: hsl(var(--foreground)); background: hsl(var(--background));
+  letter-spacing: 0;
+}
+.vulnverse-theme button, .vulnverse-theme a { font-family: inherit; }
+/* Keep the monospace face on links and buttons that ask for it (Maven coordinates, project ids). */
+.vulnverse-theme .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+.vulnverse-theme section[id] { scroll-margin-top: 110px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Private area: warm accent glow behind floating translucent panels (same tokens as the landing page). */
+.app-shell {
+  background:
+    radial-gradient(1100px 520px at 62% -12%, hsl(var(--accent) / .20), transparent 62%),
+    radial-gradient(700px 420px at 0% 0%, hsl(var(--network-glow) / .07), transparent 70%),
+    hsl(var(--background));
+  background-attachment: fixed;
+}
+.app-panel { border: 1px solid hsl(var(--border) / .85); border-radius: 20px; background: linear-gradient(180deg, hsl(var(--card) / .82), hsl(var(--card) / .62)); backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 hsl(0 0% 100% / .04), var(--preview-shadow); }
+.app-panel-accent { border-color: hsl(var(--accent) / .38); box-shadow: inset 0 1px 0 hsl(0 0% 100% / .04), 0 0 0 1px hsl(var(--accent) / .06), 0 30px 80px -30px hsl(var(--accent) / .35); }
+/* In the components layer so that state utilities (border-warning/40, border-accent/60…) can override it. */
+@layer components {
+  .app-row { border-radius: 14px; background: hsl(var(--muted) / .45); border: 1px solid hsl(var(--border) / .5); transition: background-color .2s, border-color .2s; }
+  .app-row:hover { background: hsl(var(--muted) / .75); border-color: hsl(var(--accent) / .3); }
+}
+.app-track { background-image: repeating-linear-gradient(to right, hsl(var(--border)) 0 4px, transparent 4px 8px); height: 2px; border-radius: 2px; }
+/* Analysis in progress: indeterminate sweep only (no fake percentage). Reduced motion stops it via the global rule. */
+.analysis-sweep { position: absolute; left: 8%; right: 8%; top: 0; height: 2px; border-radius: 2px; background: hsl(var(--accent)); box-shadow: 0 0 14px hsl(var(--accent)); animation: analysis-sweep 2.2s ease-in-out infinite alternate; }
+@keyframes analysis-sweep { from { top: 12%; opacity: .35; } 50% { opacity: 1; } to { top: 86%; opacity: .35; } }
+.analysis-indeterminate { position: relative; height: 3px; overflow: hidden; border-radius: 3px; background: hsl(var(--muted)); }
+.analysis-indeterminate::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 35%; border-radius: 3px; background: hsl(var(--accent)); box-shadow: 0 0 10px hsl(var(--accent) / .6); animation: analysis-indeterminate 1.4s ease-in-out infinite; }
+@keyframes analysis-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+@media (prefers-reduced-motion: reduce) { .analysis-sweep { top: 50%; } .analysis-indeterminate::after { width: 100%; opacity: .5; } }
+
+/* ───────────────────────────────────────────────────────────────────────────────────────────────
+   Private area — Smart Home dashboard template (CodesCandy, MIT; see THIRD_PARTY_NOTICES.md).
+   Its oklch tokens (app/globals.css) converted to the HSL triplets this Tailwind v3 project uses.
+   Set on <body> while AppLayout is mounted, so Radix portals (menus, dialogs, selects) match the shell.
+   Brand = the template's default purple preset; red is kept for security alerts (--danger, severities).
+   ─────────────────────────────────────────────────────────────────────────────────────────────── */
+body.app-theme .vulnverse-theme, body.app-theme.vulnverse-theme {
+  /* .dark of the template */
+  --background: 0 0% 3.9%; --foreground: 0 0% 98%;
+  --card: 0 0% 8.6%; --card-foreground: 0 0% 98%;
+  --popover: 0 0% 8.6%; --popover-foreground: 0 0% 98%;
+  --primary: 0 0% 98%; --primary-foreground: 0 0% 9.1%;
+  --secondary: 0 0% 14.9%; --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 14.9%; --muted-foreground: 0 0% 63%;
+  --border: 0 0% 16%; --input: 0 0% 14.9%; --ring: 267 94% 65%;
+  /* Brand preset "purple" (oklch(0.61 0.24 300)) and its darker gradient stop (80% brand, 20% black). */
+  --brand: 267 94% 65%; --brand-2: 267 53% 47.5%; --brand-foreground: 0 0% 0%;
+  /* Existing pages use the accent for their main action: it follows the brand. */
+  --accent: var(--brand); --accent-foreground: var(--brand-foreground);
+  /* Security alerts and destructive actions (template destructive-foreground, oklch(0.637 0.237 25.331)). */
+  --danger: 357 96% 58%; --destructive: 357 96% 58%; --destructive-foreground: 0 0% 100%;
+  --success: 160 84% 45%; --warning: 38 92% 55%;
+  --preview-shadow: 0 1px 2px hsl(0 0% 0% / .3);
+  /* Shared surfaces mapped onto the template: cards, muted controls, table strip and zebra. */
+  --vv-raised: var(--card); --vv-control: var(--muted); --vv-control-active: 0 0% 22%;
+  --vv-thead: var(--muted); --vv-zebra: 0 0% 10.6%; --vv-nav-active: var(--muted);
+  font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+}
+/* Light palette of the template (theme switch in the settings menu). */
+body.app-theme[data-app-theme="light"] .vulnverse-theme, body.app-theme[data-app-theme="light"].vulnverse-theme {
+  --background: 0 0% 100%; --foreground: 0 0% 3.9%;
+  --card: 0 0% 100%; --card-foreground: 0 0% 3.9%;
+  --popover: 0 0% 100%; --popover-foreground: 0 0% 3.9%;
+  --primary: 0 0% 9%; --primary-foreground: 0 0% 98%;
+  --secondary: 0 0% 96.1%; --secondary-foreground: 0 0% 9%;
+  --muted: 0 0% 96.1%; --muted-foreground: 0 0% 45.2%;
+  --border: 0 0% 89.8%; --input: 0 0% 89.8%;
+  --brand-2: 265 97% 71%;
+  --danger: 0 72% 51%; --destructive: 0 72% 51%;
+  --success: 160 84% 30%; --warning: 32 95% 40%;
+  --vv-control-active: 0 0% 88%; --vv-zebra: 0 0% 98.5%;
+  --preview-shadow: 0 1px 2px hsl(0 0% 0% / .06);
+}
+body.app-theme .vulnverse-theme .font-mono, body.app-theme.vulnverse-theme .font-mono { font-family: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* Template utilities (globals.css @layer utilities). */
+.bg-brand { background-color: hsl(var(--brand)); }
+.text-brand { color: hsl(var(--brand)); }
+.border-brand { border-color: hsl(var(--brand)); }
+.bg-sidebar-gradient { background: linear-gradient(to bottom, hsl(var(--brand)), hsl(var(--brand-2))); }
+
+/* Template layout: page background, rounded frame (card), sidebar gradient, muted content area. */
+body.app-theme .app-shell { background: hsl(var(--background)); }
+/* Shared panels and rows of the existing pages, drawn as the template cards. */
+body.app-theme .app-panel { border: 1px solid hsl(var(--border)); border-radius: 1rem; background: hsl(var(--card)); backdrop-filter: none; box-shadow: 0 1px 2px hsl(0 0% 0% / .05); }
+body.app-theme .app-panel-accent { border-color: hsl(var(--brand) / .45); }
+/* Dashboard table: muted header strip, light zebra rows. */
+.dash-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.dash-table thead th { height: 38px; background: hsl(var(--vv-thead, var(--muted))); color: hsl(var(--muted-foreground)); font-weight: 500; font-size: 11.5px; letter-spacing: .03em; text-transform: uppercase; text-align: left; padding: 0 12px; white-space: nowrap; }
+.dash-table thead th:first-child { border-top-left-radius: .75rem; border-bottom-left-radius: .75rem; }
+.dash-table thead th:last-child { border-top-right-radius: .75rem; border-bottom-right-radius: .75rem; }
+.dash-table tbody td { height: 54px; padding: 0 10px; vertical-align: middle; color: hsl(var(--foreground)); background: hsl(var(--card)); border-bottom: 1px solid hsl(var(--border) / .6); transition: background-color .15s ease; }
+.dash-table tbody tr:last-child td { border-bottom: 0; }
+.dash-table tbody tr:hover td { background: hsl(var(--vv-zebra, var(--muted))); }
+@media (min-width: 1280px) { .dash-table { font-size: 13.5px; } }
+/* Pills of the template (rounded-full bg-muted). */
+.dash-chip { display: inline-flex; align-items: center; gap: 5px; height: 25px; border-radius: 999px; background: hsl(var(--vv-control, var(--muted))); padding: 0 10px 0 8px; font-size: 12.5px; font-weight: 500; white-space: nowrap; color: hsl(var(--foreground)); }
+.dash-tag { display: inline-flex; align-items: center; gap: 4px; height: 22px; border-radius: 999px; background: hsl(var(--vv-control, var(--muted))); padding: 0 9px; font-size: 11px; white-space: nowrap; color: hsl(var(--foreground)); }
+.dash-dot { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: hsl(var(--vv-control, var(--muted))); color: hsl(var(--foreground) / .7); }
+/* Muted controls (secondary buttons, tabs, "…" buttons) and raised surfaces. */
+.vv-control { background: hsl(var(--vv-control, var(--muted))); border: 1px solid transparent; }
+.vv-control-hover:hover { background: hsl(var(--vv-control-active, var(--muted))); }
+.vv-raised { background: hsl(var(--vv-raised, var(--card))); }
+/* Recharts theming of the template (axes, grid, legend, tooltip). */
+body.app-theme .recharts-surface text { fill: hsl(var(--muted-foreground)); }
+body.app-theme .recharts-cartesian-grid line { stroke: hsl(var(--border)); }
+body.app-theme .recharts-default-legend .recharts-legend-item-text { color: hsl(var(--muted-foreground)); }
+body.app-theme .recharts-tooltip-wrapper .recharts-default-tooltip { background-color: hsl(var(--card)) !important; border-color: hsl(var(--border)) !important; color: hsl(var(--foreground)) !important; }
+
+/* Rows of the existing lists, on the template card surface. In the components layer so that state utilities still win. */
+@layer components {
+  body.app-theme .app-row { border-color: hsl(var(--border)); background: hsl(var(--card)); border-radius: .75rem; }
+  body.app-theme .app-row:hover { border-color: hsl(var(--brand) / .35); background: hsl(var(--vv-zebra)); }
+}
+body.app-theme:not([data-app-theme="light"]) [role="menuitem"]:focus { background: hsl(var(--muted)); }

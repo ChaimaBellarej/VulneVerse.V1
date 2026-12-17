@@ -1,0 +1,144 @@
+type Projet {
+  id: ID!
+  nom: String!
+  description: String
+  dateCreation: String!
+}
+
+type Dependance {
+  id: ID
+  groupId: String!
+  artifactId: String!
+  version: String!
+}
+
+type Vulnerabilite {
+  id: String!
+  resume: String
+  details: String
+  referenceUrl: String
+  gravite: String
+}
+
+type ResultatAnalyse {
+  dependance: Dependance!
+  analyseEffectuee: Boolean!
+  nombreVulnerabilites: Int!
+  vulnerabilites: [Vulnerabilite!]!
+  message: String!
+}
+
+type SuggestionCorrection {
+  versionCandidate: String!
+  nombreVulnerabilites: Int!
+  diminutionAvis: Int!
+  message: String!
+}
+
+type ResultatCorrections {
+  dependanceActuelle: Dependance!
+  nombreVulnerabilitesActuelles: Int!
+  suggestions: [SuggestionCorrection!]!
+  message: String!
+}
+
+type BilanDependance {
+  dependance: Dependance!
+  analyse: ResultatAnalyse
+  corrections: ResultatCorrections
+  erreur: String
+  erreurCorrections: String
+}
+
+type ResultatAnalyseProjet {
+  analyseId: ID!
+  dateAnalyse: String!
+  projetId: ID!
+  nomProjet: String!
+  nombreDependances: Int!
+  nombreAnalysees: Int!
+  nombreEchecs: Int!
+  nombreVulnerabilitesTotal: Int!
+  resultats: [BilanDependance!]!
+}
+
+type Utilisateur {
+  id: ID!
+  nom: String!
+  email: String!
+}
+
+type AnalyseEnregistree {
+  id: ID!
+  projetId: ID!
+  nomProjet: String!
+  dateAnalyse: String!
+  etat: String!
+  applicable: Boolean!
+  avecCorrections: Boolean!
+  nombreDependances: Int!
+  nombreAnalysees: Int!
+  nombreEchecs: Int!
+  nombreVulnerabilitesTotal: Int!
+  dependancesSignalees: Int!
+  bilan: ResultatAnalyseProjet!
+}
+
+type EtatAnalysesProjet {
+  projetId: ID!
+  nomProjet: String!
+  nombreDependances: Int!
+  derniere: AnalyseEnregistree
+  actuelle: AnalyseEnregistree
+}
+
+type TableauAnalyses {
+  nombreProjets: Int!
+  nombreDependances: Int!
+  nombreAvisObserves: Int
+  dependancesSignalees: Int!
+  dependancesNonEvaluees: Int!
+  projets: [EtatAnalysesProjet!]!
+}
+
+type Query {
+  historiqueAnalyses(projetId: ID!): [AnalyseEnregistree!]!
+  obtenirAnalyse(id: ID!): AnalyseEnregistree!
+  derniereAnalyse(projetId: ID!): AnalyseEnregistree
+  tableauAnalyses: TableauAnalyses!
+  resoudrePom(contenu: String!): ResolutionPom!
+  monProfil: Utilisateur!
+  analyserProjet(projetId: ID!, avecCorrections: Boolean = false, cleExecution: ID): ResultatAnalyseProjet!
+  analyserDependance(groupId: String!, artifactId: String!, version: String!): ResultatAnalyse!
+  rechercherCorrections(groupId: String!, artifactId: String!, version: String!): ResultatCorrections!
+  listerProjets: [Projet!]!
+  obtenirProjet(id: ID!): Projet
+  listerDependancesProjet(projetId: ID!): [Dependance!]!
+  obtenirDependance(id: ID!): Dependance
+}
+
+type Mutation {
+  inscrire(nom: String!, email: String!, motDePasse: String!): Utilisateur!
+  connecter(email: String!, motDePasse: String!): Utilisateur!
+  deconnecter: Boolean!
+  creerProjet(nom: String!, description: String): Projet!
+  modifierProjet(id: ID!, nom: String!, description: String): Projet!
+  supprimerProjet(id: ID!): Boolean!
+  ajouterDependance(projetId: ID!, groupId: String!, artifactId: String!, version: String!): Dependance!
+  modifierDependance(id: ID!, groupId: String!, artifactId: String!, version: String!): Dependance!
+  supprimerDependance(id: ID!): Boolean!
+}
+
+type ResolutionPom {
+  dependances: [EntreePom!]!
+  avertissements: [String!]!
+}
+
+type EntreePom {
+  groupId: String
+  artifactId: String
+  version: String
+  source: String
+  origine: String
+  erreur: String
+}

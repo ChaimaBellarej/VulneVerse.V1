@@ -1,0 +1,6 @@
+/target/
+/archives-locales/
+*.mv.db
+*.trace.db
+/data/
+.env

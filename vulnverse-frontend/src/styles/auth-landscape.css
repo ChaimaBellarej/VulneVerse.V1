@@ -1,0 +1,192 @@
+/*
+ * Sign-in and sign-up pages: violet night landscape with a vertical two-part card.
+ * Every rule is scoped under `.vv-auth` (root of AuthLayout) so nothing reaches other pages.
+ */
+
+.vv-auth {
+  --auth-ink: #2a1650;
+  --auth-purple: #8e3a9e;
+  --auth-purple-dark: #74308a;
+  --auth-field-from: #7b4cb7;
+  --auth-field-to: #946bc9;
+  --auth-paper: #f4f3f6;
+  --auth-error: #b4234a;
+  font-family: "Urbanist Variable", "Inter Tight Variable", system-ui, sans-serif;
+  color: var(--auth-ink);
+  background: linear-gradient(100deg, #55309f 0%, #6a2e9f 45%, #86299b 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Background stars ------------------------------------------------------ */
+.vv-auth .vv-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px 2px rgb(255 255 255 / 0.55);
+  animation: vv-twinkle 3.2s ease-in-out infinite;
+}
+.vv-auth .vv-star.is-small {
+  width: 2px;
+  height: 2px;
+  box-shadow: 0 0 4px 1px rgb(255 255 255 / 0.45);
+}
+@keyframes vv-twinkle {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+/* --- Shooting stars: bright head at the bottom left, tail towards the top right --- */
+.vv-auth .vv-meteor {
+  position: absolute;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #fff 0%, rgb(255 255 255 / 0.55) 30%, transparent 100%);
+  transform: rotate(-38deg);
+  transform-origin: left center;
+  filter: drop-shadow(0 0 4px rgb(255 255 255 / 0.7));
+  animation: vv-meteor 9s linear infinite;
+}
+@keyframes vv-meteor {
+  0% {
+    opacity: 0;
+    translate: 60px -48px;
+  }
+  10% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    translate: -70px 56px;
+  }
+}
+
+/* --- Card ------------------------------------------------------------------ */
+.vv-auth .vv-card {
+  animation: vv-card-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes vv-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vv-auth .vv-field {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--auth-field-from) 0%, var(--auth-field-to) 100%);
+  color: #fff;
+  transition:
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+.vv-auth .vv-field:hover {
+  filter: brightness(1.05);
+}
+.vv-auth .vv-field:focus-within {
+  box-shadow:
+    0 0 0 2px var(--auth-paper),
+    0 0 0 4px var(--auth-purple);
+}
+.vv-auth .vv-field[data-invalid="true"] {
+  box-shadow:
+    0 0 0 2px var(--auth-paper),
+    0 0 0 4px var(--auth-error);
+}
+.vv-auth .vv-field input {
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.vv-auth .vv-field input::placeholder {
+  color: rgb(255 255 255 / 0.9);
+  font-weight: 500;
+}
+.vv-auth .vv-field input:disabled {
+  cursor: not-allowed;
+}
+/* Browser autofill keeps the lilac pill. */
+.vv-auth .vv-field input:-webkit-autofill,
+.vv-auth .vv-field input:-webkit-autofill:hover,
+.vv-auth .vv-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0 1000px var(--auth-field-from) inset;
+  caret-color: #fff;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.vv-auth .vv-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0 2rem;
+  border-radius: 3px;
+  background: var(--auth-purple);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px -8px rgb(116 48 138 / 0.9);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+.vv-auth .vv-submit:hover:not(:disabled) {
+  background: var(--auth-purple-dark);
+}
+.vv-auth .vv-submit:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.vv-auth .vv-submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.vv-auth .vv-focus:focus-visible,
+.vv-auth .vv-submit:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.vv-auth .vv-submit:focus-visible {
+  outline-color: var(--auth-purple);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vv-auth .vv-star,
+  .vv-auth .vv-meteor,
+  .vv-auth .vv-card {
+    animation: none !important;
+  }
+  .vv-auth .vv-meteor {
+    opacity: 0.8;
+  }
+}
